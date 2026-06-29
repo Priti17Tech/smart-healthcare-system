@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #9333ea;
+  --color-brand-secondary: #db2777;
+  --color-brand-accent: #0ea5e9; /* Sky Blue / Cyan Accent */
+  
+  --shadow-brand: 0 20px 50px rgba(147, 51, 234, 0.15);
+  
+  --animate-fade-in: fade-in 1s ease-out forwards;
+  --animate-scale-in: scale-in 0.2s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95) translateX(-50%); }
+    to { opacity: 1; transform: scale(1) translateX(-50%); }
+  }
+}
+
+:root {
+  --primary: var(--color-brand-primary);
+  --secondary: var(--color-brand-secondary);
+  --accent: var(--color-brand-accent);
+  --bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: #111827;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities - Modern Cyan-Purple-Pink Mix */
+@utility gradient-brand {
+  background: linear-gradient(135deg, var(--color-brand-accent), var(--color-brand-primary), var(--color-brand-secondary));
+}
+
+@utility text-gradient-brand {
+  color: var(--color-brand-accent);
+  background-image: linear-gradient(135deg, var(--color-brand-accent), var(--color-brand-primary), var(--color-brand-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
